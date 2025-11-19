@@ -1,9 +1,9 @@
 Name: David Lutch
 
-| Date          |       Time        |                                     Update |
-|:--------------|:-----------------:|-------------------------------------------:|
-| November 17th | 11:30am - 12:00pm | I tried to write abstract, efficient code. |
-|               |                   |                                            |
+| Date          |       Time       |                                                                                                                                                                                                                                                                                                                                                                             Update |
+|:--------------|:----------------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| November 17th | 11:30am - 12:15pm |  I copied over the code from BlickCompressor and changed it to fit for a DNA sequence (it only shared a few overlaps). At first, I got all of the code working besides the last three letters (like there was an additional three A's at the end). I fixed by this by using a for loop that only goes for the amount of letters, which avoids adding any extra letters to the end. |
+|               |                  |                                                                                                                                                                                                                                                                                                                                                                                    |
 
 
 To add a new row to the table, click into a cell and then hit shift-enter.

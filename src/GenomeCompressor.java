@@ -29,19 +29,19 @@ public class GenomeCompressor {
     public static final int ESC2 = 1;
     public static final int ESC3 = 2;
     public static final int ESC4 = 3;
+    public static final int FOUR_BYTES = 32;
     /**
      * Reads a sequence of 8-bit extended ASCII characters over the alphabet
      * { A, C, T, G } from standard input; compresses and writes the results to standard output.
      */
     public static void compress() {
-
-        // TODO: complete the compress() method
         // Read in the string and find the first instance of TARGET
         String s = BinaryStdIn.readString();
-        int n = s.length();
+        int len = s.length();
+        BinaryStdOut.write(len, FOUR_BYTES);
 
         // Write out each character
-        for (int i = 0; i < n; i++) {
+        for (int i = 0; i < len; i++) {
             if (s.charAt(i) == TARGET1) {
                 BinaryStdOut.write(ESC1, BITS_PER_CHAR);
             }
@@ -62,30 +62,25 @@ public class GenomeCompressor {
      * Reads a binary sequence from standard input; expands and writes the results to standard output.
      */
     public static void expand() {
-        int tracker = 0;
-        String s = BinaryStdIn.readString();
-        int len = s.length() % 4;
-        len = s.length() - len;
-        while (!BinaryStdIn.isEmpty()) {
-            tracker++;
-            if (tracker == len) {
-                return;
-            }
-            char c = BinaryStdIn.readChar(BITS_PER_CHAR);
-            if (c == ESC1) {
+        // Avoids having the extra A's at the end if they are present
+        int len = BinaryStdIn.readInt();
+
+        for (int i = 0; i < len; i++) {
+            int expanded = BinaryStdIn.readInt(BITS_PER_CHAR);
+            if (expanded == ESC1) {
                 BinaryStdOut.write(TARGET1);
             }
-            if (c == ESC2) {
+            else if (expanded == ESC2) {
                 BinaryStdOut.write(TARGET2);
             }
-            if (c == ESC3) {
+            else if (expanded == ESC3) {
                 BinaryStdOut.write(TARGET3);
             }
-            if (c == ESC4) {
+            else if (expanded == ESC4) {
                 BinaryStdOut.write(TARGET4);
             }
             else {
-                BinaryStdOut.write(c);
+                BinaryStdOut.write(expanded);
             }
         }
         BinaryStdOut.close();
